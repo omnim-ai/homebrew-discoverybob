@@ -1,0 +1,30 @@
+name: Cask validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: hashFiles('Casks/discoverybob.rb') != ''
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit, install and uninstall the cask
+        run: |
+          set -euo pipefail
+          tap="$(brew --repository)/Library/Taps/omnim-ai/homebrew-discoverybob"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+          brew trust --cask omnim-ai/discoverybob/discoverybob
+          brew style --cask omnim-ai/discoverybob/discoverybob
+          brew audit --cask --online omnim-ai/discoverybob/discoverybob
+          brew install --cask omnim-ai/discoverybob/discoverybob
+          spctl --assess --type execute --verbose=4 /Applications/DiscoveryBob.app
+          codesign --verify --deep --strict /Applications/DiscoveryBob.app
+          brew uninstall --cask discoverybob
