@@ -1,6 +1,6 @@
 cask "discoverybob" do
-  version "0.1.5"
-  sha256 "5452f8908b6884651dca760c10eb7a650bfc453241a0764d524d2c4b89c7d458"
+  version "0.1.6"
+  sha256 "502ab7f30f9734c032a5545b85e7dcfb4c5df60ed5fcfa3610e072e5f0e6f10e"
 
   url "https://discoverybob.com/download/v#{version}/DiscoveryBob-macos-arm64.zip"
   name "DiscoveryBob"
